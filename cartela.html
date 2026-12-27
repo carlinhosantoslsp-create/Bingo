@@ -2,542 +2,527 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Cartela Interativa - Bingo de Quermesse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartela Interativa — Bingo de Quermesse</title>
   <style>
     :root {
-      --theme-main: #1b5e20;
-      --theme-dark: #0f3d13;
-      --theme-light: #e8f5e9;
-      --theme-border: #81c784;
-      --theme-text: #1b5e20;
+      --main: #1b5e20;
+      --dark: #0f3d13;
+      --light: #e8f5e9;
+      --border: #81c784;
+      --text: #1b5e20;
       --marker-bg: #16a34a;
       --marker-light: #dcfce7;
       --marker-border: #15803d;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-user-select: none;
-      user-select: none;
     }
-    html, body {
-      width: 100%;
-      min-height: 100%;
-      overflow-x: hidden;
-    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       background: #f1f5f9;
       color: #0f172a;
-      min-height: 100vh;
-      padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-    }
-    .error-box {
-      display: none;
-      width: 100%;
-      max-width: 440px;
-      margin-top: 40px;
-      padding: 20px;
-      border-radius: 16px;
-      background: #fff;
-      border: 2px solid #cbd5e1;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-    }
-    .error-box.show { display: block; }
-    .error-box h2 { font-size: 1.15rem; margin-bottom: 8px; color: #0f172a; }
-    .error-box p { font-size: 0.92rem; color: #475569; line-height: 1.45; }
-
-    .card-shell {
-      display: none;
-      width: 100%;
-      max-width: 480px;
-      background: #fff;
-      border: 3px solid var(--theme-main);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
-      transition: border-color 0.2s ease;
-    }
-    .card-shell.show { display: block; }
-    .card-header {
-      background: linear-gradient(135deg, var(--theme-dark), var(--theme-main));
-      color: #fff;
+      justify-content: center;
       padding: 16px;
     }
-    .card-header-top {
+
+    .card-wrapper {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      border: 2px solid var(--main);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, var(--main), var(--dark));
+      color: #ffffff;
+      padding: 18px 18px 16px;
+    }
+
+    .header-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      margin-bottom: 8px;
     }
-    .card-title { font-size: 1.15rem; font-weight: 800; }
+
+    .game-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
     .card-code {
-      background: rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.18);
       padding: 4px 10px;
       border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.9rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
     }
-    .player-sub {
-      margin-top: 6px;
+
+    .player-line {
       font-size: 0.95rem;
+      margin-bottom: 10px;
       opacity: 0.96;
     }
-    .prize-row {
-      margin-top: 10px;
+
+    .badges {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 8px;
     }
-    .prize-highlight {
+
+    .badge-notice {
+      background: #ffffff;
+      color: var(--dark);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--theme-light);
-      color: var(--theme-text);
-      padding: 5px 11px;
+      align-self: flex-start;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .badge-next {
+      background: rgba(15, 23, 42, 0.35);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.82rem;
-      font-weight: 800;
+      font-weight: 600;
+      align-self: flex-start;
     }
-    .next-prize-btn {
-      border: 2px solid rgba(255,255,255,0.85);
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      padding: 7px 13px;
-      min-height: 36px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .next-prize-btn:disabled {
-      opacity: 0.55;
-      cursor: default;
-    }
+
     .status-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
       padding: 10px 16px;
-      background: var(--theme-light);
-      border-bottom: 1px solid var(--theme-border);
+      background: var(--light);
+      border-bottom: 1px solid var(--border);
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--theme-text);
+      color: var(--text);
     }
-    .bingo-banner {
-      display: none;
-      margin: 12px 16px 0;
-      padding: 12px;
-      border-radius: 12px;
-      background: #dcfce7;
-      border: 2px solid #16a34a;
-      color: #14532d;
-      text-align: center;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-    .bingo-banner.show { display: block; }
-    .controls-row {
-      padding: 12px 16px 6px;
+
+    .controls-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-    }
-    .color-picker {
-      display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 12px 16px;
+      gap: 10px;
+      background: #ffffff;
     }
-    .color-dot {
-      width: 32px;
-      height: 32px;
+
+    .color-dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dot-btn {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: 3px solid transparent;
       cursor: pointer;
-      touch-action: manipulation;
+      transition: transform 0.15s ease;
     }
-    .color-dot.active {
+
+    .dot-btn.active {
+      transform: scale(1.12);
       border-color: #0f172a;
-      transform: scale(1.14);
     }
-    .clear-btn {
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #334155;
+
+    .btn-clear {
       padding: 7px 12px;
-      min-height: 36px;
       border-radius: 8px;
-      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
       font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
-      touch-action: manipulation;
     }
-    .board-wrap { padding: 10px 16px 16px; }
-    .board-grid {
+
+    .btn-clear:hover {
+      background: #f8fafc;
+    }
+
+    .board {
+      padding: 0 14px 18px;
+    }
+
+    .letters {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 7px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
     }
-    .col-head {
-      text-align: center;
-      font-weight: 900;
-      font-size: 1.1rem;
-      padding: 8px 0;
-      border-radius: 10px;
-      background: var(--theme-light);
-      color: var(--theme-text);
-      border: 1px solid var(--theme-border);
-    }
-    .cell-btn {
-      aspect-ratio: 1 / 1;
-      min-height: 46px;
-      border-radius: 12px;
-      border: 2px solid var(--theme-border);
-      background: #fff;
-      color: #0f172a;
-      font-size: 1.15rem;
+
+    .letter-cell {
+      background: var(--light);
+      border: 1px solid var(--border);
+      color: var(--text);
       font-weight: 800;
-      cursor: pointer;
+      font-size: 1rem;
+      text-align: center;
+      padding: 9px 0;
+      border-radius: 10px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 1.05rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      touch-action: manipulation;
-    }
-    .cell-btn:active { transform: scale(0.95); }
-    .cell-btn.free-cell {
-      background: var(--theme-light);
-      color: var(--theme-text);
-      font-size: 0.78rem;
-      cursor: default;
-    }
-    .cell-btn.painted {
-      background: var(--marker-bg);
-      border-color: var(--marker-border);
-      color: #fff;
-    }
-    .prizes-box {
-      padding: 0 16px 16px;
-      font-size: 0.84rem;
-      color: #475569;
-    }
-    .prizes-box strong { color: #1e293b; }
-    .prizes-box ul { margin-top: 6px; padding-left: 18px; }
-    .prizes-box li {
-      margin-bottom: 5px;
-      padding: 4px 6px;
-      border-radius: 6px;
       cursor: pointer;
-      touch-action: manipulation;
+      user-select: none;
+      transition: all 0.15s ease;
     }
-    .prizes-box li.active-prize-item {
-      font-weight: 800;
-      color: var(--theme-text);
-      background: var(--theme-light);
+
+    .cell.free {
+      background: var(--light);
+      color: var(--text);
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+
+    .cell.marked {
+      background: var(--marker-bg);
+      color: #ffffff;
+      border-color: var(--marker-border);
+      box-shadow: inset 0 0 0 2px var(--marker-light);
+    }
+
+    .error-box {
+      max-width: 440px;
+      background: #fff1f2;
+      border: 1px solid #fda4af;
+      color: #881337;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.45;
     }
   </style>
 </head>
 <body>
-  <div id="errorBox" class="error-box">
-    <h2>Cartela nÃ£o encontrada</h2>
-    <p>Abra o link completo da sua cartela enviado pelo WhatsApp para jogar.</p>
-  </div>
-
-  <div id="cardShell" class="card-shell">
-    <div class="card-header">
-      <div class="card-header-top">
-        <div class="card-title">BINGO DE QUERMESSE</div>
-        <div class="card-code" id="cardCode">Cartela</div>
-      </div>
-      <div class="player-sub">Jogador(a): <strong id="playerName">-</strong></div>
-      <div class="prize-row">
-        <div class="prize-highlight" id="prizeBadge">PrÃªmio</div>
-        <button type="button" class="next-prize-btn" id="nextPrizeBtn" onclick="goToNextPrize()">PrÃ³ximo PrÃªmio &rarr;</button>
-      </div>
-    </div>
-
-    <div class="status-bar">
-      <span id="markedCounter">Marcados: 0 / 24</span>
-      <span id="remainingCounter">Faltam: 24</span>
-    </div>
-
-    <div id="bingoBanner" class="bingo-banner">
-      BINGO! Cartela completa! Avise o locutor!
-    </div>
-
-    <div class="controls-row">
-      <div class="color-picker" id="colorPicker"></div>
-      <button type="button" class="clear-btn" onclick="clearMarks()">Limpar Pintura</button>
-    </div>
-
-    <div class="board-wrap">
-      <div class="board-grid" id="boardGrid"></div>
-    </div>
-
-    <div class="prizes-box">
-      <strong>PrÃªmios desta rodada (toque para trocar):</strong>
-      <ul id="prizesList"></ul>
-    </div>
-  </div>
+  <div id="app"></div>
 
   <script>
-    const COLS = ["B", "I", "N", "G", "O"];
-    let data = null;
-    let saved = { prizeIndex: 0, marksByPrize: {}, colorByPrize: {} };
-    let CARD_STORAGE_KEY = "";
+    function limparTexto(str) {
+      if (typeof str !== "string" || !str) return "";
 
-    function decodeHash() {
-      try {
-        const h = window.location.hash || "";
-        const match = h.match(/#card=([A-Za-z0-9\-_]+)/);
-        if (!match) return null;
-        let b64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
-        while (b64.length % 4) b64 += "=";
-        const binStr = atob(b64);
-        const bytes = new Uint8Array(binStr.length);
-        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
-        const jsonStr = new TextDecoder().decode(bytes);
-        const parsed = JSON.parse(jsonStr);
-        if (!parsed || !Array.isArray(parsed.grid) || !Array.isArray(parsed.prizes)) return null;
-        return parsed;
-      } catch (e) {
-        return null;
-      }
-    }
+      let atual = str;
 
-    function getMarkers() {
-      return data.prizes.map((p) => p.marker || { name: p.colorName || "Verde", bg: p.main || "#16a34a", light: p.light || "#dcfce7", border: p.border || "#15803d" });
-    }
-
-    function getPrizeMarks(pIdx) {
-      if (!saved.marksByPrize[pIdx]) saved.marksByPrize[pIdx] = [];
-      return saved.marksByPrize[pIdx];
-    }
-
-    function persist() {
-      try {
-        if (window.localStorage && CARD_STORAGE_KEY) {
-          window.localStorage.setItem(CARD_STORAGE_KEY, JSON.stringify(saved));
+      for (let i = 0; i < 2; i++) {
+        if (/[ÃÂâð]/.test(atual)) {
+          try {
+            const bytes = new Uint8Array(
+              Array.from(atual, ch => ch.charCodeAt(0) & 0xff)
+            );
+            const decodificado = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+            if (decodificado && !decodificado.includes("\uFFFD")) {
+              atual = decodificado;
+            }
+          } catch (_) {}
         }
-      } catch (e) {}
+      }
+
+      const correcoes = [
+        ["PrÃªmio", "Prêmio"],
+        ["PrÃ³ximo", "Próximo"],
+        ["â€¢", "•"],
+        ["â†’", "→"],
+        ["Ã§", "ç"],
+        ["Ã‡", "Ç"],
+        ["Ã£", "ã"],
+        ["Ã•", "Õ"],
+        ["Ã¡", "á"],
+        ["Ã©", "é"],
+        ["Ã­", "í"],
+        ["Ã³", "ó"],
+        ["Ãº", "ú"],
+        ["Ãª", "ê"],
+        ["Ã´", "ô"],
+        ["Ã ", "à"]
+      ];
+
+      for (const [ruim, bom] of correcoes) {
+        atual = atual.split(ruim).join(bom);
+      }
+
+      atual = atual
+        .replace(/\b(\d+)\s*[oº°]?\s*premio\b/gi, "$1º Prêmio")
+        .replace(/\bproximo\s+premio\b/gi, "Próximo Prêmio");
+
+      return atual.normalize("NFC").trim();
     }
 
-    function getActiveColorIndex() {
-      const custom = saved.colorByPrize[saved.prizeIndex];
-      const markers = getMarkers();
-      if (typeof custom === "number") return custom % markers.length;
-      return saved.prizeIndex % markers.length;
+    function sanitizarObjeto(valor) {
+      if (Array.isArray(valor)) {
+        return valor.map(sanitizarObjeto);
+      }
+      if (valor && typeof valor === "object") {
+        const saida = {};
+        for (const [k, v] of Object.entries(valor)) {
+          saida[k] = sanitizarObjeto(v);
+        }
+        return saida;
+      }
+      if (typeof valor === "string") {
+        return limparTexto(valor);
+      }
+      return valor;
     }
 
-    function applyPrizeTheme() {
-      const prizeObj = data.prizes[saved.prizeIndex] || data.prizes[0];
+    function decodificarCardHash() {
+      const hash = window.location.hash || "";
+      const match = hash.match(/card=([^&]+)/);
+      if (!match) return null;
+
+      let b64 = decodeURIComponent(match[1])
+        .replace(/-/g, "+")
+        .replace(/_/g, "/");
+
+      while (b64.length % 4 !== 0) {
+        b64 += "=";
+      }
+
+      const binStr = atob(b64);
+      const bytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) {
+        bytes[i] = binStr.charCodeAt(i);
+      }
+
+      const jsonStr = new TextDecoder("utf-8").decode(bytes);
+      return sanitizarObjeto(JSON.parse(jsonStr));
+    }
+
+    function aplicarTema(premio) {
       const root = document.documentElement;
-      root.style.setProperty("--theme-main", prizeObj.main || "#1b5e20");
-      root.style.setProperty("--theme-dark", prizeObj.dark || "#0f3d13");
-      root.style.setProperty("--theme-light", prizeObj.light || "#e8f5e9");
-      root.style.setProperty("--theme-border", prizeObj.border || "#81c784");
-      root.style.setProperty("--theme-text", prizeObj.text || "#1b5e20");
+      if (!premio) return;
 
-      document.getElementById("prizeBadge").textContent =
-        (saved.prizeIndex + 1) + "o PrÃªmio: " + prizeObj.name + " â€¢ Cor: " + (prizeObj.colorName || "");
+      if (premio.main) root.style.setProperty("--main", premio.main);
+      if (premio.dark) root.style.setProperty("--dark", premio.dark);
+      if (premio.light) root.style.setProperty("--light", premio.light);
+      if (premio.border) root.style.setProperty("--border", premio.border);
+      if (premio.text) root.style.setProperty("--text", premio.text);
 
-      const nextBtn = document.getElementById("nextPrizeBtn");
-      if (saved.prizeIndex < data.prizes.length - 1) {
-        const nextObj = data.prizes[saved.prizeIndex + 1];
-        nextBtn.disabled = false;
-        nextBtn.textContent = "PrÃ³ximo PrÃªmio (" + (nextObj.colorName || "") + ") â†’";
-      } else {
-        nextBtn.disabled = true;
-        nextBtn.textContent = "Ãšltimo PrÃªmio";
+      if (premio.marker) {
+        if (premio.marker.bg) root.style.setProperty("--marker-bg", premio.marker.bg);
+        if (premio.marker.light) root.style.setProperty("--marker-light", premio.marker.light);
+        if (premio.marker.border) root.style.setProperty("--marker-border", premio.marker.border);
       }
     }
 
-    function applyMarkerColor() {
-      const markers = getMarkers();
-      const colorIdx = getActiveColorIndex();
-      const c = markers[colorIdx] || markers[0];
-      document.documentElement.style.setProperty("--marker-bg", c.bg);
-      document.documentElement.style.setProperty("--marker-light", c.light);
-      document.documentElement.style.setProperty("--marker-border", c.border);
-      document.querySelectorAll(".color-dot").forEach((el, idx) => {
-        el.classList.toggle("active", idx === colorIdx);
-      });
+    function montarEnunciadoAtual(card, premio, indice) {
+      if (card.notice) {
+        return limparTexto(card.notice);
+      }
+      const nomePremio = limparTexto(premio?.name || `${indice + 1}º Prêmio`);
+      const corPremio = limparTexto(premio?.colorName || "");
+      return corPremio ? `${nomePremio} • Cor: ${corPremio}` : nomePremio;
     }
 
-    function renderColorPicker() {
-      const picker = document.getElementById("colorPicker");
-      picker.innerHTML = "";
-      const markers = getMarkers();
-      const activeColorIdx = getActiveColorIndex();
-      markers.forEach((c, idx) => {
+    function montarEnunciadoProximo(proximoPremio) {
+      if (!proximoPremio) return "";
+      const rotulo = limparTexto(proximoPremio.colorName || proximoPremio.name || "");
+      return rotulo ? `Próximo Prêmio (${rotulo}) →` : "";
+    }
+
+    function renderizarCartela(card) {
+      const app = document.getElementById("app");
+      const prizes = Array.isArray(card.prizes) ? card.prizes : [];
+      let indiceAtual = Number.isInteger(card.prizeIndex) ? card.prizeIndex : 0;
+      const premioAtual = prizes[indiceAtual] || prizes[0] || {};
+      const proximoPremio = prizes[indiceAtual + 1] || null;
+
+      aplicarTema(premioAtual);
+
+      const jogador = limparTexto(card.playerName || "Jogador(a)");
+      const codigo = limparTexto(card.cardCode || "#001");
+      const enunciadoAtual = montarEnunciadoAtual(card, premioAtual, indiceAtual);
+      const enunciadoProximo = montarEnunciadoProximo(proximoPremio);
+
+      document.title = `Cartela ${codigo} - ${jogador}`;
+
+      const chaveStorage = `bingo_marcados_${codigo}_${jogador}`;
+      const marcados = new Set(JSON.parse(localStorage.getItem(chaveStorage) || "[]"));
+
+      app.innerHTML = `
+        <div class="card-wrapper">
+          <div class="card-header">
+            <div class="header-top">
+              <div class="game-title">BINGO DE QUERMESSE</div>
+              <div class="card-code">Cartela ${codigo}</div>
+            </div>
+            <div class="player-line">Jogador(a): <strong>${jogador}</strong></div>
+            <div class="badges">
+              ${enunciadoAtual ? `<div class="badge-notice" id="badgeNotice">${enunciadoAtual}</div>` : ""}
+              ${enunciadoProximo ? `<div class="badge-next" id="badgeNext">${enunciadoProximo}</div>` : ""}
+            </div>
+          </div>
+
+          <div class="status-bar">
+            <span id="markedCount">Marcados: 0 / 24</span>
+            <span id="remainingCount">Faltam: 24</span>
+          </div>
+
+          <div class="controls-bar">
+            <div class="color-dots" id="colorDots"></div>
+            <button type="button" class="btn-clear" id="clearBtn">Limpar Pintura</button>
+          </div>
+
+          <div class="board">
+            <div class="letters">
+              <div class="letter-cell">B</div>
+              <div class="letter-cell">I</div>
+              <div class="letter-cell">N</div>
+              <div class="letter-cell">G</div>
+              <div class="letter-cell">O</div>
+            </div>
+            <div class="grid" id="bingoGrid"></div>
+          </div>
+        </div>
+      `;
+
+      const dotsEl = document.getElementById("colorDots");
+      prizes.forEach((p, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "color-dot" + (idx === activeColorIdx ? " active" : "");
-        btn.style.background = c.bg;
-        btn.title = "Cor " + (c.name || "");
-        btn.onclick = function() {
-          saved.colorByPrize[saved.prizeIndex] = idx;
-          persist();
-          applyMarkerColor();
-          renderBoard();
-        };
-        picker.appendChild(btn);
+        btn.className = "dot-btn" + (idx === indiceAtual ? " active" : "");
+        btn.style.backgroundColor = p.marker?.bg || p.main || "#16a34a";
+        btn.title = `${limparTexto(p.name || "")} - ${limparTexto(p.colorName || "")}`;
+
+        btn.addEventListener("click", () => {
+          indiceAtual = idx;
+          aplicarTema(prizes[idx]);
+
+          dotsEl.querySelectorAll(".dot-btn").forEach((d, i) => {
+            d.classList.toggle("active", i === idx);
+          });
+
+          const noticeEl = document.getElementById("badgeNotice");
+          if (noticeEl) {
+            noticeEl.textContent = montarEnunciadoAtual({ ...card, notice: null }, prizes[idx], idx);
+          }
+
+          const nextEl = document.getElementById("badgeNext");
+          const novoProximo = montarEnunciadoProximo(prizes[idx + 1] || null);
+          if (nextEl) {
+            nextEl.textContent = novoProximo;
+            nextEl.style.display = novoProximo ? "" : "none";
+          }
+        });
+
+        dotsEl.appendChild(btn);
       });
-    }
 
-    function updateCounters() {
-      const marks = getPrizeMarks(saved.prizeIndex);
-      const markedCount = marks.length;
-      const remaining = Math.max(0, 24 - markedCount);
-      document.getElementById("markedCounter").textContent = "Marcados: " + markedCount + " / 24";
-      document.getElementById("remainingCounter").textContent = "Faltam: " + remaining;
-      document.getElementById("bingoBanner").classList.toggle("show", markedCount >= 24);
-    }
+      const gridEl = document.getElementById("bingoGrid");
+      const linhas = Array.isArray(card.grid) ? card.grid : [];
 
-    function toggleCell(key) {
-      const marks = getPrizeMarks(saved.prizeIndex);
-      const idx = marks.indexOf(key);
-      if (idx >= 0) marks.splice(idx, 1);
-      else marks.push(key);
-      persist();
-      renderBoard();
-      updateCounters();
-    }
-
-    function clearMarks() {
-      const marks = getPrizeMarks(saved.prizeIndex);
-      if (!marks.length) return;
-      saved.marksByPrize[saved.prizeIndex] = [];
-      persist();
-      renderBoard();
-      updateCounters();
-    }
-
-    function selectPrizeOnCard(newIdx) {
-      const target = Math.min(data.prizes.length - 1, Math.max(0, Number(newIdx) || 0));
-      saved.prizeIndex = target;
-      persist();
-      applyPrizeTheme();
-      applyMarkerColor();
-      renderColorPicker();
-      renderBoard();
-      updateCounters();
-      renderPrizes();
-    }
-
-    function goToNextPrize() {
-      if (saved.prizeIndex < data.prizes.length - 1) {
-        selectPrizeOnCard(saved.prizeIndex + 1);
+      function atualizarContadores() {
+        const total = 24;
+        const qtdMarcados = marcados.size;
+        const faltam = Math.max(0, total - qtdMarcados);
+        document.getElementById("markedCount").textContent = `Marcados: ${qtdMarcados} / ${total}`;
+        document.getElementById("remainingCount").textContent = `Faltam: ${faltam}`;
+        localStorage.setItem(chaveStorage, JSON.stringify([...marcados]));
       }
-    }
 
-    function renderBoard() {
-      const gridEl = document.getElementById("boardGrid");
-      gridEl.innerHTML = "";
-      const marks = getPrizeMarks(saved.prizeIndex);
-      const markers = getMarkers();
-      const activeColor = markers[getActiveColorIndex()] || markers[0];
-      const activePrize = data.prizes[saved.prizeIndex] || data.prizes[0];
+      linhas.forEach((linha, rIdx) => {
+        linha.forEach((val, cIdx) => {
+          const chaveCelula = `${rIdx}-${cIdx}`;
+          const celula = document.createElement("button");
+          celula.type = "button";
+          celula.className = "cell";
 
-      COLS.forEach((letter) => {
-        const head = document.createElement("div");
-        head.className = "col-head";
-        head.textContent = letter;
-        gridEl.appendChild(head);
-      });
-
-      for (let r = 0; r < 5; r++) {
-        for (let c = 0; c < 5; c++) {
-          const val = data.grid[c][r];
-          const btn = document.createElement("button");
-          btn.type = "button";
-          if (val === "FREE") {
-            btn.className = "cell-btn free-cell";
-            btn.textContent = "LIVRE";
-            btn.disabled = true;
+          const livre = String(val).toUpperCase() === "FREE" || String(val).toUpperCase() === "LIVRE";
+          if (livre) {
+            celula.textContent = "LIVRE";
+            celula.classList.add("free");
           } else {
-            const key = c + "-" + r;
-            const isPainted = marks.includes(key);
-            btn.className = "cell-btn" + (isPainted ? " painted" : "");
-            btn.textContent = String(val).padStart(2, "0");
-            if (isPainted && activeColor) {
-              btn.style.background = activeColor.bg;
-              btn.style.borderColor = activeColor.border;
-              btn.style.color = "#ffffff";
-            } else if (activePrize) {
-              btn.style.background = "#ffffff";
-              btn.style.borderColor = activePrize.border || "#cbd5e1";
-              btn.style.color = "#0f172a";
+            celula.textContent = typeof val === "number"
+              ? String(val).padStart(2, "0")
+              : limparTexto(String(val));
+
+            if (marcados.has(chaveCelula)) {
+              celula.classList.add("marked");
             }
-            btn.onclick = function() { toggleCell(key); };
+
+            celula.addEventListener("click", () => {
+              if (marcados.has(chaveCelula)) {
+                marcados.delete(chaveCelula);
+                celula.classList.remove("marked");
+              } else {
+                marcados.add(chaveCelula);
+                celula.classList.add("marked");
+              }
+              atualizarContadores();
+            });
           }
-          gridEl.appendChild(btn);
-        }
-      }
+
+          gridEl.appendChild(celula);
+        });
+      });
+
+      document.getElementById("clearBtn").addEventListener("click", () => {
+        marcados.clear();
+        gridEl.querySelectorAll(".cell.marked").forEach(el => el.classList.remove("marked"));
+        atualizarContadores();
+      });
+
+      atualizarContadores();
     }
 
-    function renderPrizes() {
-      const list = document.getElementById("prizesList");
-      list.innerHTML = data.prizes.map((p, i) => {
-        const activeClass = i === saved.prizeIndex ? ' class="active-prize-item"' : "";
-        const currentTag = i === saved.prizeIndex ? " <strong>(atual)</strong>" : "";
-        return "<li" + activeClass + ' onclick="selectPrizeOnCard(' + i + ')"><strong>' + (i + 1) + "o:</strong> " + p.name + " <em>(" + (p.colorName || "") + ")</em>" + currentTag + "</li>";
-      }).join("");
-    }
-
-    (function init() {
-      data = decodeHash();
-      if (!data) {
-        document.getElementById("errorBox").classList.add("show");
-        return;
-      }
-
-      CARD_STORAGE_KEY = "bingo_v14_card_" + encodeURIComponent(data.cardCode || "001");
-      saved.prizeIndex = Math.min(data.prizes.length - 1, Math.max(0, Number(data.prizeIndex) || 0));
-
+    (function iniciar() {
       try {
-        const raw = window.localStorage ? window.localStorage.getItem(CARD_STORAGE_KEY) : null;
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (typeof parsed.prizeIndex === "number") {
-            saved.prizeIndex = Math.min(data.prizes.length - 1, Math.max(0, parsed.prizeIndex));
-          }
-          if (parsed.marksByPrize && typeof parsed.marksByPrize === "object") {
-            saved.marksByPrize = parsed.marksByPrize;
-          }
-          if (parsed.colorByPrize && typeof parsed.colorByPrize === "object") {
-            saved.colorByPrize = parsed.colorByPrize;
-          }
+        const cardData = decodificarCardHash();
+        if (!cardData) {
+          document.getElementById("app").innerHTML = `
+            <div class="error-box">
+              <strong>Dados da cartela não encontrados no link.</strong><br />
+              Confira se o endereço completo com <code>#card=...</code> foi copiado.
+            </div>
+          `;
+          return;
         }
-      } catch (e) {}
-
-      document.title = "Cartela " + (data.cardCode || "") + " - " + (data.playerName || "Jogador");
-      document.getElementById("cardCode").textContent = "Cartela " + (data.cardCode || "");
-      document.getElementById("playerName").textContent = data.playerName || "Jogador";
-
-      document.getElementById("cardShell").classList.add("show");
-      applyPrizeTheme();
-      renderColorPicker();
-      applyMarkerColor();
-      renderBoard();
-      updateCounters();
-      renderPrizes();
+        renderizarCartela(cardData);
+      } catch (erro) {
+        document.getElementById("app").innerHTML = `
+          <div class="error-box">
+            <strong>Erro ao abrir a cartela:</strong> ${erro.message}
+          </div>
+        `;
+      }
     })();
   </script>
 </body>
