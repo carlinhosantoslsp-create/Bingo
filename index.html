@@ -2733,7 +2733,10 @@
     }
 
     function getHostedBaseUrl() {
-      const configured = (state.cardBaseUrl || "").trim();
+      const configured = (state.cardBaseUrl || "")
+        .trim()
+        .replace(/^\[([^\]]+)\]\(([^)]+)\)$/, "$2")
+        .replace(/^\[|\]$/g, "");
       if (configured) {
         return configured.split("#")[0];
       }
