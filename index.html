@@ -1247,7 +1247,7 @@
     <div class="header-inner">
       <div>
         <h1>Sistema de Bingo de Quermesse</h1>
-        <p id="headerSubtitle">Globo fisico, premios com cores proprias, 1 cartela por jogador repetida pelos premios e envio via WhatsApp</p>
+        <p id="headerSubtitle">Globo físico, prêmios com cores próprias, 1 cartela por jogador repetida pelos prêmios e envio via WhatsApp</p>
       </div>
       <div class="header-actions">
         <button type="button" class="btn btn-outline btn-sm" onclick="exportBackup()">Exportar Dados</button>
@@ -1260,9 +1260,9 @@
 
   <nav class="tabs" role="tablist">
     <button type="button" class="tab-btn active" data-tab="call" onclick="switchTab('call')">1. Chamada (Globo)</button>
-    <button type="button" class="tab-btn" data-tab="prizes" onclick="switchTab('prizes')">2. Premios e Folhas</button>
+    <button type="button" class="tab-btn" data-tab="prizes" onclick="switchTab('prizes')">2. Prêmios e Folhas</button>
     <button type="button" class="tab-btn" data-tab="players" onclick="switchTab('players')">3. Jogadores e Cartelas</button>
-    <button type="button" class="tab-btn" data-tab="print" onclick="switchTab('print')">4. Folhas Impressao</button>
+    <button type="button" class="tab-btn" data-tab="print" onclick="switchTab('print')">4. Folhas Impressão</button>
   </nav>
 
   <main class="container">
@@ -1270,8 +1270,8 @@
     <section id="tab-call" class="tab-panel active">
       <div id="prizeBanner" class="prize-banner">
         <div>
-          <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:var(--prize-text);">Premio em disputa agora</div>
-          <div id="activePrizeLabel" style="font-size:1.05rem;font-weight:800;color:var(--prize-dark);">1o Premio</div>
+          <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:var(--prize-text);">Prêmio em disputa agora</div>
+          <div id="activePrizeLabel" style="font-size:1.05rem;font-weight:800;color:var(--prize-dark);">1º Prêmio</div>
         </div>
         <div class="prize-selector-bar" id="prizeSelectorBar"></div>
       </div>
@@ -1282,12 +1282,12 @@
       <div class="call-top-grid">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Globo Fisico / Chamada</span>
+            <span class="card-title">Globo Físico / Chamada</span>
             <span class="badge" id="calledCountBadge">0 / 75 bolas</span>
           </div>
 
           <div class="globe-box">
-            <div style="font-size:0.82rem;font-weight:700;color:var(--prize-text);">Ultima bola cantada</div>
+            <div style="font-size:0.82rem;font-weight:700;color:var(--prize-text);">Última bola cantada</div>
             <div class="current-ball-circle" id="currentBallDisplay">
               <span class="current-ball-letter" id="currentBallLetter">--</span>
               <span class="current-ball-number" id="currentBallNumber">--</span>
@@ -1315,7 +1315,7 @@
 
           <div style="margin-top:10px;">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <label style="margin:0;">Sequencia sorteada</label>
+              <label style="margin:0;">Sequência sorteada</label>
               <span style="font-size:0.78rem;color:var(--muted);" id="lastBallText">Nenhuma bola ainda</span>
             </div>
             <div class="called-history" id="calledHistory">
@@ -1327,7 +1327,7 @@
         <div class="card call-bottom-grow">
           <div class="card-header">
             <span class="card-title">Jogadores Armados (Cartela Cheia)</span>
-            <span class="badge" id="armedPrizeBadge">Premio atual</span>
+            <span class="badge" id="armedPrizeBadge">Prêmio atual</span>
           </div>
           <div class="armed-grid">
             <div class="armed-col d1">
@@ -1380,11 +1380,11 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Configuracao de Premios e Folhas</span>
+            <span class="card-title">Configuração de Prêmios e Folhas</span>
           </div>
 
           <div class="form-group">
-            <label for="prizeCountInput">Quantidade de premios da rodada (1 a 12)</label>
+            <label for="prizeCountInput">Quantidade de prêmios da rodada (1 a 12)</label>
             <div style="display:flex;gap:8px;">
               <input
                 type="number"
@@ -1408,12 +1408,12 @@
               onchange="updateCardBaseUrl(this.value)"
             />
             <small style="font-size:0.78rem;color:var(--muted);">
-              Quando publicado em link HTTPS, o WhatsApp envia um <strong>link clicavel</strong> que abre o card interativo no iPhone e no Android.
+              Quando publicado em link HTTPS, o WhatsApp envia um <strong>link clicável</strong> que abre o card interativo no iPhone e no Android.
             </small>
           </div>
 
           <div style="background:var(--prize-light);border:1px solid var(--prize-border);border-radius:8px;padding:10px 12px;font-size:0.88rem;color:var(--prize-text);">
-            <strong>Regra das folhas e cores:</strong> Cada jogador possui <strong>1 cartela unica</strong>, repetida na <strong>quantidade de premios</strong> (<strong><span id="rulePrizeCount">3</span> cartelas por folha</strong>). Cada premio recebe uma <strong>cor propria</strong> nas cartelas impressas, nos cards interativos e na chamada.
+            <strong>Regra das folhas e cores:</strong> Cada jogador possui <strong>1 cartela única</strong>, repetida na <strong>quantidade de prêmios</strong> (<strong><span id="rulePrizeCount">3</span> cartelas por folha</strong>). Cada prêmio recebe uma <strong>cor própria</strong> nas cartelas impressas, nos cards interativos e na chamada.
           </div>
         </div>
 
@@ -1422,8 +1422,8 @@
             <span class="card-title">Resumo da Rodada</span>
           </div>
           <div style="display:flex;flex-direction:column;gap:8px;font-size:0.92rem;">
-            <div><strong>Total de premios:</strong> <span id="summaryPrizeCount">3</span></div>
-            <div><strong>Cartelas por folha de cada jogador:</strong> <span id="summaryCardsPerSheet">3</span> (1 cartela repetida por premio)</div>
+            <div><strong>Total de prêmios:</strong> <span id="summaryPrizeCount">3</span></div>
+            <div><strong>Cartelas por folha de cada jogador:</strong> <span id="summaryCardsPerSheet">3</span> (1 cartela repetida por prêmio)</div>
             <div><strong>Jogadores cadastrados:</strong> <span id="summaryPlayerCount">0</span></div>
             <div><strong>Total de cartelas impressas:</strong> <span id="summaryTotalPrintedCards">0</span></div>
           </div>
@@ -1432,7 +1432,7 @@
 
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Nomes e Cores dos Premios</span>
+          <span class="card-title">Nomes e Cores dos Prêmios</span>
         </div>
         <div id="prizesList" class="prizes-list"></div>
       </div>
@@ -1443,8 +1443,8 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Cadastrar Jogador e Cartela Unica</span>
-            <span class="badge" id="playerFormPrizeBadge">3 premios / repeticoes</span>
+            <span class="card-title">Cadastrar Jogador e Cartela Única</span>
+            <span class="badge" id="playerFormPrizeBadge">3 prêmios / repetições</span>
           </div>
 
           <div class="form-group">
@@ -1458,17 +1458,17 @@
           </div>
 
           <div class="form-group">
-            <label for="cardModeSelect">Como preencher a cartela unica do jogador?</label>
+            <label for="cardModeSelect">Como preencher a cartela única do jogador?</label>
             <select id="cardModeSelect" onchange="toggleCardMode()">
-              <option value="auto">Gerar cartela valida automaticamente</option>
-              <option value="manual">Digitar os 24 numeros manualmente</option>
+              <option value="auto">Gerar cartela válida automaticamente</option>
+              <option value="manual">Digitar os 24 números manualmente</option>
             </select>
           </div>
 
           <div id="manualCardSection" style="display:none;margin-bottom:10px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-              <label style="margin:0;">Numeros (B: 1-15, I: 16-30, N: 31-45, G: 46-60, O: 61-75)</label>
-              <button type="button" class="btn btn-outline btn-sm" onclick="fillRandomIntoManual()">Preencher Aleatorio</button>
+              <label style="margin:0;">Números (B: 1-15, I: 16-30, N: 31-45, G: 46-60, O: 61-75)</label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="fillRandomIntoManual()">Preencher Aleatório</button>
             </div>
             <div class="manual-grid-editor" id="manualGridEditor"></div>
           </div>
@@ -1481,10 +1481,10 @@
 
         <div class="card">
           <div class="card-header">
-            <span class="card-title">Cadastro Rapido em Lote</span>
+            <span class="card-title">Cadastro Rápido em Lote</span>
           </div>
           <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px;">
-            Digite um nome por linha (ou separe por virgula). Cada jogador recebera <strong>1 cartela unica</strong>, que sera repetida <strong><span id="batchRepeatCount">3</span>x</strong> na folha dele (uma copia para cada premio).
+            Digite um nome por linha (ou separe por vírgula). Cada jogador receberá <strong>1 cartela única</strong>, que será repetida <strong><span id="batchRepeatCount">3</span>x</strong> na folha dele (uma cópia para cada prêmio).
           </p>
           <div class="form-group">
             <label for="batchNamesInput">Nomes dos jogadores</label>
@@ -1492,7 +1492,7 @@
               id="batchNamesInput"
               rows="5"
               style="width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.92rem;"
-              placeholder="Ex.:&#10;Joao Silva&#10;Ana Paula&#10;Carlos Eduardo"
+              placeholder="Ex.:&#10;João Silva&#10;Ana Paula&#10;Carlos Eduardo"
             ></textarea>
           </div>
           <button type="button" class="btn btn-accent" style="width:100%" onclick="addBatchPlayers()">Cadastrar Jogadores em Lote</button>
@@ -1519,9 +1519,9 @@
       <div class="card no-print">
         <div class="print-controls">
           <div>
-            <div class="card-title">Folhas por Jogador (Cartela Repetida pelos Premios)</div>
+            <div class="card-title">Folhas por Jogador (Cartela Repetida pelos Prêmios)</div>
             <div style="font-size:0.85rem;color:var(--muted);" id="printInfoText">
-              Cada jogador tem sua folha com a cartela repetida conforme a quantidade de premios e cores por premio.
+              Cada jogador tem sua folha com a cartela repetida conforme a quantidade de prêmios e cores por prêmio.
             </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -1608,14 +1608,14 @@
         marker: { name: "Vermelho", bg: "#dc2626", light: "#fee2e2", border: "#b91c1c" }
       },
       {
-        name: "Petroleo / Ciano",
+        name: "Petróleo / Ciano",
         main: "#00695c",
         dark: "#003d35",
         light: "#e0f2f1",
         border: "#4db6ac",
         text: "#00695c",
         hex: "#00695c",
-        marker: { name: "Petroleo", bg: "#0d9488", light: "#ccfbf1", border: "#0f766e" }
+        marker: { name: "Petróleo", bg: "#0d9488", light: "#ccfbf1", border: "#0f766e" }
       },
       {
         name: "Magenta / Rosa",
@@ -1628,7 +1628,7 @@
         marker: { name: "Rosa", bg: "#db2777", light: "#fce7f3", border: "#be185d" }
       },
       {
-        name: "Anil / Indigo",
+        name: "Anil / Índigo",
         main: "#283593",
         dark: "#161e57",
         light: "#e8eaf6",
@@ -1656,22 +1656,22 @@
 
     function createDefaultPrizes(count) {
       const defaults = [
-        "1o Premio",
-        "2o Premio",
-        "3o Premio",
-        "4o Premio",
-        "5o Premio",
-        "6o Premio",
-        "7o Premio",
-        "8o Premio",
-        "9o Premio",
-        "10o Premio",
-        "11o Premio",
-        "12o Premio"
+        "1º Prêmio",
+        "2º Prêmio",
+        "3º Prêmio",
+        "4º Prêmio",
+        "5º Prêmio",
+        "6º Prêmio",
+        "7º Prêmio",
+        "8º Prêmio",
+        "9º Prêmio",
+        "10º Prêmio",
+        "11º Prêmio",
+        "12º Prêmio"
       ];
       return Array.from({ length: count }, (_, i) => ({
         id: "prize-" + (i + 1),
-        name: defaults[i] || `${i + 1}o Premio`
+        name: defaults[i] || `${i + 1}º Prêmio`
       }));
     }
 
@@ -1803,7 +1803,7 @@
           const existing = Array.isArray(parsed.prizes) ? parsed.prizes[i] : null;
           return {
             id: (existing && existing.id) || ("prize-" + (i + 1)),
-            name: (existing && existing.name && existing.name.trim()) || `${i + 1}o Premio`
+            name: (existing && existing.name && existing.name.trim()) || `${i + 1}º Prêmio`
           };
         });
         const activePrizeIndex = Math.min(prizeCount - 1, Math.max(0, Number(parsed.activePrizeIndex) || 0));
@@ -1873,9 +1873,9 @@
       const lines = [];
       lines.push("*BINGO DE QUERMESSE*");
       lines.push(`Jogador(a): *${player.name}*`);
-      lines.push(`Cartela unica: *${player.card.code}* (repetida ${state.prizes.length}x na folha)`);
+      lines.push(`Cartela única: *${player.card.code}* (repetida ${state.prizes.length}x na folha)`);
       lines.push("");
-      lines.push("*Premios da rodada (com cores):*");
+      lines.push("*Prêmios da rodada (com cores):*");
       state.prizes.forEach((p, idx) => {
         const pal = getPrizePalette(idx);
         lines.push(`${idx + 1}. ${p.name} (${pal.name})`);
@@ -1924,7 +1924,7 @@
 
     function renderCardCanvas(player, prizeIndex = state.activePrizeIndex) {
       const pal = getPrizePalette(prizeIndex);
-      const prize = state.prizes[prizeIndex] || state.prizes[0] || { name: "Premio" };
+      const prize = state.prizes[prizeIndex] || state.prizes[0] || { name: "Prêmio" };
       const calledSet = new Set(state.calledBalls);
 
       const width = 760;
@@ -1981,7 +1981,7 @@
       ctx.fillStyle = pal.text;
       ctx.font = "bold 19px 'Segoe UI', Arial, sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(`Premio em destaque: ${prize.name} (${pal.name})`, width / 2, 247);
+      ctx.fillText(`Prêmio em destaque: ${prize.name} (${pal.name})`, width / 2, 247);
 
       const gridTop = 282;
       const gridLeft = 48;
@@ -2052,7 +2052,7 @@
       ctx.textAlign = "left";
       ctx.fillStyle = "#1f2937";
       ctx.font = "bold 18px 'Segoe UI', Arial, sans-serif";
-      ctx.fillText("Premios desta rodada:", 68, footerTop + 30);
+      ctx.fillText("Prêmios desta rodada:", 68, footerTop + 30);
 
       const prizeSummary = state.prizes
         .map((p, idx) => `${idx + 1}. ${p.name} [${getPrizePalette(idx).name}]`)
@@ -2093,7 +2093,7 @@
       if (!player) return;
       const canvas = renderCardCanvas(player, prizeIndex);
       const fileName = `cartela-${player.card.code.replace("#", "")}-${slugifyName(player.name)}-premio-${prizeIndex + 1}.png`;
-      const caption = `Cartela ${player.card.code} de ${player.name} - Bingo de Quermesse (${state.prizes.length} premios)`;
+      const caption = `Cartela ${player.card.code} de ${player.name} - Bingo de Quermesse (${state.prizes.length} prêmios)`;
 
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
       if (blob && navigator.canShare && navigator.share) {
@@ -2148,7 +2148,7 @@
       ).replace(/</g, "\\u003c");
       const noticeJson = JSON.stringify(noticeObj || null).replace(/</g, "\\u003c");
       const endScriptTag = "<" + "/script>";
-      const initialPrizeObj = state.prizes[safePrizeIndex] || { name: "Premio" };
+      const initialPrizeObj = state.prizes[safePrizeIndex] || { name: "Prêmio" };
 
       return `<!DOCTYPE html>
 <html lang="pt-BR">
@@ -2462,7 +2462,7 @@
 </head>
 <body>
   <div id="iosSafariBanner" class="ios-safari-banner">
-    <strong>No iPhone:</strong> se os botoes nao responderem dentro do visualizador do WhatsApp, toque no botao de <strong>Compartilhar</strong> e escolha <strong>Abrir no Safari</strong>.
+    <strong>No iPhone:</strong> se os bot&otilde;es n&atilde;o responderem dentro do visualizador do WhatsApp, toque no bot&atilde;o de <strong>Compartilhar</strong> e escolha <strong>Abrir no Safari</strong>.
   </div>
 
   <div id="roundChangeBanner" class="round-change-banner">
@@ -2478,8 +2478,8 @@
       </div>
       <div class="player-sub">Jogador(a): <strong>${escapeHtml(player.name)}</strong></div>
       <div class="prize-row">
-        <div class="prize-highlight" id="prizeBadge">Premio: ${escapeHtml(initialPrizeObj.name)} &bull; Cor: ${escapeHtml(pal.name)}</div>
-        <button type="button" class="next-prize-btn" id="nextPrizeBtn" onclick="goToNextPrize()">Proximo Premio &rarr;</button>
+        <div class="prize-highlight" id="prizeBadge">Pr&ecirc;mio: ${escapeHtml(initialPrizeObj.name)} &bull; Cor: ${escapeHtml(pal.name)}</div>
+        <button type="button" class="next-prize-btn" id="nextPrizeBtn" onclick="goToNextPrize()">Pr&oacute;ximo Pr&ecirc;mio &rarr;</button>
       </div>
     </div>
 
@@ -2502,7 +2502,7 @@
     </div>
 
     <div class="prizes-box">
-      <strong>Premios desta rodada (toque para trocar):</strong>
+      <strong>Pr&ecirc;mios desta rodada (toque para trocar):</strong>
       <ul id="prizesList"></ul>
     </div>
   </div>
@@ -2580,13 +2580,13 @@
 
       if (NOTICE.hasNext && NOTICE.nextPrizeName) {
         textEl.textContent =
-          "Premio encerrado: " + NOTICE.wonPrizeName + " (Ganhador: " + NOTICE.winnersText + "). " +
+          "Prêmio encerrado: " + NOTICE.wonPrizeName + " (Ganhador: " + NOTICE.winnersText + "). " +
           (alreadyOnNext
-            ? "Voce ja esta no proximo premio: " + NOTICE.nextPrizeName + " (" + NOTICE.nextColorName + ")."
-            : "Mude para o proximo premio: " + NOTICE.nextPrizeName + " (" + NOTICE.nextColorName + ").");
+            ? "Você já está no próximo prêmio: " + NOTICE.nextPrizeName + " (" + NOTICE.nextColorName + ")."
+            : "Mude para o próximo prêmio: " + NOTICE.nextPrizeName + " (" + NOTICE.nextColorName + ").");
       } else {
         textEl.textContent =
-          "Premio encerrado: " + NOTICE.wonPrizeName + " (Ganhador: " + NOTICE.winnersText + "). Todos os premios da rodada foram concluidos!";
+          "Prêmio encerrado: " + NOTICE.wonPrizeName + " (Ganhador: " + NOTICE.winnersText + "). Todos os prêmios da rodada foram concluídos!";
       }
 
       let btnsHtml = "";
@@ -2605,7 +2605,7 @@
 
     function applyPrizeTheme() {
       const prizeObj = PRIZES[saved.prizeIndex] || PRIZES[0] || {
-        name: "Premio",
+        name: "Prêmio",
         colorName: "Verde",
         main: "#1b5e20",
         dark: "#0f3d13",
@@ -2620,17 +2620,17 @@
       root.style.setProperty("--theme-border", prizeObj.border);
       root.style.setProperty("--theme-text", prizeObj.text);
 
-      document.getElementById("prizeBadge").textContent =
-        (saved.prizeIndex + 1) + "o Premio: " + prizeObj.name + " • Cor: " + prizeObj.colorName;
+      document.getElementById("prizeBadge").innerHTML =
+        (saved.prizeIndex + 1) + "&ordm; Pr&ecirc;mio: " + prizeObj.name + " &bull; Cor: " + prizeObj.colorName;
 
       const nextBtn = document.getElementById("nextPrizeBtn");
       if (saved.prizeIndex < PRIZES.length - 1) {
         const nextObj = PRIZES[saved.prizeIndex + 1];
         nextBtn.disabled = false;
-        nextBtn.textContent = "Proximo Premio (" + nextObj.colorName + ") →";
+        nextBtn.innerHTML = "Pr&oacute;ximo Pr&ecirc;mio (" + nextObj.colorName + ") &rarr;";
       } else {
         nextBtn.disabled = true;
-        nextBtn.textContent = "Ultimo Premio";
+        nextBtn.innerHTML = "&Uacute;ltimo Pr&ecirc;mio";
       }
       renderRoundChangeBanner();
     }
@@ -2770,7 +2770,7 @@
       list.innerHTML = PRIZES.map((p, i) => {
         const activeClass = i === saved.prizeIndex ? " class=\"active-prize-item\"" : "";
         const currentTag = i === saved.prizeIndex ? " <strong>(atual)</strong>" : "";
-        return "<li" + activeClass + " onclick=\"selectPrizeOnCard(" + i + ")\"><strong>" + (i + 1) + "o:</strong> " + p.name + " <em>(" + p.colorName + ")</em>" + currentTag + "</li>";
+        return "<li" + activeClass + " onclick=\"selectPrizeOnCard(" + i + ")\"><strong>" + (i + 1) + "&ordm;:</strong> " + p.name + " <em>(" + p.colorName + ")</em>" + currentTag + "</li>";
       }).join("");
     }
 
@@ -2798,7 +2798,7 @@
       const player = state.players.find((p) => p.id === playerId);
       if (!player) return;
       const htmlContent = buildInteractiveCardHtml(player, prizeIndex, state.lastAdvanceNotice);
-      const blob = new Blob(["﻿" + htmlContent], { type: "text/html;charset=utf-8" });
+      const blob = new Blob(["\ufeff" + htmlContent], { type: "text/html;charset=utf-8" });
       const fileName = `cartela-interativa-${player.card.code.replace("#", "")}-${slugifyName(player.name)}-premio-${prizeIndex + 1}.html`;
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -2884,7 +2884,7 @@
       if (!player) return;
       const safePrizeIndex = Math.min(state.prizes.length - 1, Math.max(0, Number(prizeIndex) || 0));
       const pal = getPrizePalette(safePrizeIndex);
-      const prize = state.prizes[safePrizeIndex] || state.prizes[0] || { name: "Premio" };
+      const prize = state.prizes[safePrizeIndex] || state.prizes[0] || { name: "Prêmio" };
       const cardUrl = buildInteractiveCardUrl(player, safePrizeIndex, state.lastAdvanceNotice);
 
       if (cardUrl) {
@@ -2894,7 +2894,7 @@
       }
 
       const suggested = prompt(
-        "Para enviar um LINK clicavel no WhatsApp que abra no iPhone e no Android, cole aqui a URL hospedada do sistema (ex.: https://carlinhosantoslsp-create.github.io/Bingo/cartela.html) ou deixe em branco para baixar o arquivo HTML:",
+        "Para enviar um LINK clicável no WhatsApp que abra no iPhone e no Android, cole aqui a URL hospedada do sistema (ex.: https://carlinhosantoslsp-create.github.io/Bingo/cartela.html) ou deixe em branco para baixar o arquivo HTML:",
         state.cardBaseUrl || DEFAULT_CARD_URL
       );
       if (suggested && suggested.trim()) {
@@ -2915,7 +2915,7 @@
       const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
       const caption = isIos
         ? `Cartela interativa ${player.card.code} de ${player.name} (${prize.name} - ${pal.name}). No iPhone, se abrir travado no WhatsApp, toque em Compartilhar e escolha "Abrir no Safari".`
-        : `Cartela interativa ${player.card.code} de ${player.name} (${prize.name} - ${pal.name}). Abra no navegador para clicar e pintar os numeros!`;
+        : `Cartela interativa ${player.card.code} de ${player.name} (${prize.name} - ${pal.name}). Abra no navegador para clicar e pintar os números!`;
 
       const blob = new Blob(["\ufeff" + htmlContent], { type: "text/html;charset=utf-8" });
       if (isMobile && navigator.canShare && navigator.share) {
@@ -2939,15 +2939,15 @@
     function buildNextPrizeWhatsAppNotice(notice) {
       if (!notice) return "";
       const lines = [];
-      lines.push("*AVISO DE PREMIO - BINGO DE QUERMESSE*");
-      lines.push(`Premio encerrado: *${notice.wonPrizeName}* (${notice.wonColorName})`);
+      lines.push("*AVISO DE PRÊMIO - BINGO DE QUERMESSE*");
+      lines.push(`Prêmio encerrado: *${notice.wonPrizeName}* (${notice.wonColorName})`);
       lines.push(`Ganhador(es): *${notice.winnersText}*`);
       lines.push("");
       if (notice.hasNext && notice.nextPrizeName) {
-        lines.push(`MUDEM PARA O PROXIMO PREMIO: *${notice.nextPrizeName}*`);
-        lines.push(`Cor da cartela para este premio: *${notice.nextColorName}*`);
+        lines.push(`MUDEM PARA O PRÓXIMO PRÊMIO: *${notice.nextPrizeName}*`);
+        lines.push(`Cor da cartela para este prêmio: *${notice.nextColorName}*`);
       } else {
-        lines.push("Todos os premios desta rodada ja foram encerrados!");
+        lines.push("Todos os prêmios desta rodada já foram encerrados!");
       }
       return lines.join("\n");
     }
@@ -2963,7 +2963,7 @@
       const text = buildNextPrizeWhatsAppNotice(state.lastAdvanceNotice);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
-          alert("Aviso do proximo premio copiado! Cole no grupo ou conversa do WhatsApp.");
+          alert("Aviso do próximo prêmio copiado! Cole no grupo ou conversa do WhatsApp.");
         }).catch(() => {
           prompt("Copie o aviso abaixo:", text);
         });
@@ -2991,11 +2991,11 @@
     function callBall(num) {
       const n = Number(num);
       if (!Number.isInteger(n) || n < 1 || n > 75) {
-        alert("Digite um numero valido entre 1 e 75.");
+        alert("Digite um número válido entre 1 e 75.");
         return;
       }
       if (state.calledBalls.includes(n)) {
-        alert(`A bola ${getBallLetter(n)}-${n} ja foi marcada nesta rodada.`);
+        alert(`A bola ${getBallLetter(n)}-${n} já foi marcada nesta rodada.`);
         return;
       }
       state.calledBalls.push(n);
@@ -3022,7 +3022,7 @@
         if (!state.calledBalls.includes(n)) available.push(n);
       }
       if (!available.length) {
-        alert("Todas as 75 bolas ja foram sorteadas!");
+        alert("Todas as 75 bolas já foram sorteadas!");
         return;
       }
       const chosen = available[Math.floor(Math.random() * available.length)];
@@ -3038,7 +3038,7 @@
 
     function newRoundKeepPlayers() {
       if (!state.calledBalls.length && !state.winners.length) return;
-      if (!confirm("Iniciar nova rodada? As bolas chamadas e ganhadores serao limpos, mantendo premios e jogadores.")) {
+      if (!confirm("Iniciar nova rodada? As bolas chamadas e ganhadores serão limpos, mantendo prêmios e jogadores.")) {
         return;
       }
       state.calledBalls = [];
@@ -3064,7 +3064,7 @@
       const current = state.prizes.slice(0, count);
       while (current.length < count) {
         const idx = current.length + 1;
-        current.push({ id: "prize-" + idx, name: `${idx}o Premio` });
+        current.push({ id: "prize-" + idx, name: `${idx}º Prêmio` });
       }
       state.prizes = current;
       if (state.activePrizeIndex >= count) {
@@ -3076,7 +3076,7 @@
 
     function updatePrizeName(index, newName) {
       if (!state.prizes[index]) return;
-      state.prizes[index].name = newName.trim() || `${index + 1}o Premio`;
+      state.prizes[index].name = newName.trim() || `${index + 1}º Prêmio`;
       saveState();
       renderCallTab();
       renderPrintTab();
@@ -3112,7 +3112,7 @@
 
     function recordWinnersAndAdvance(winnerPlayerIds) {
       const wonIndex = state.activePrizeIndex;
-      const prize = state.prizes[wonIndex] || { name: `${wonIndex + 1}o Premio` };
+      const prize = state.prizes[wonIndex] || { name: `${wonIndex + 1}º Prêmio` };
       const pal = getPrizePalette(wonIndex);
       const names = winnerPlayerIds
         .map((id) => state.players.find((p) => p.id === id))
@@ -3216,12 +3216,12 @@
         const val = Number(input.value);
         const { min, max, letter } = COLS[c];
         if (!Number.isInteger(val) || val < min || val > max) {
-          alert(`Na coluna ${letter}, o numero deve estar entre ${min} e ${max}.`);
+          alert(`Na coluna ${letter}, o número deve estar entre ${min} e ${max}.`);
           input.focus();
           return null;
         }
         if (grid[c].includes(val)) {
-          alert(`Numero duplicado (${val}) na coluna ${letter}. Cada coluna deve ter 5 numeros diferentes.`);
+          alert(`Número duplicado (${val}) na coluna ${letter}. Cada coluna deve ter 5 números diferentes.`);
           input.focus();
           return null;
         }
@@ -3324,11 +3324,11 @@
       applyPrizeTheme(state.activePrizeIndex);
 
       const calledSet = new Set(state.calledBalls);
-      const activePrize = state.prizes[state.activePrizeIndex] || state.prizes[0] || { name: "1o Premio" };
+      const activePrize = state.prizes[state.activePrizeIndex] || state.prizes[0] || { name: "1º Prêmio" };
       const activePalette = getPrizePalette(state.activePrizeIndex);
 
       document.getElementById("activePrizeLabel").textContent =
-        `${state.activePrizeIndex + 1}o: ${activePrize.name} (${activePalette.name})`;
+        `${state.activePrizeIndex + 1}º: ${activePrize.name} (${activePalette.name})`;
 
       const selectorBar = document.getElementById("prizeSelectorBar");
       selectorBar.innerHTML = "";
@@ -3355,7 +3355,7 @@
       document.getElementById("currentBallLetter").textContent = lastBall ? getBallLetter(lastBall) : "--";
       document.getElementById("currentBallNumber").textContent = lastBall ? String(lastBall).padStart(2, "0") : "--";
       document.getElementById("lastBallText").textContent = lastBall
-        ? `Ultima: ${getBallLetter(lastBall)}-${String(lastBall).padStart(2, "0")}`
+        ? `Última: ${getBallLetter(lastBall)}-${String(lastBall).padStart(2, "0")}`
         : "Nenhuma bola ainda";
 
       const historyEl = document.getElementById("calledHistory");
@@ -3456,7 +3456,7 @@
               <div style="font-size:0.9rem;margin-top:2px;">Ganhador(es): ${desc}</div>
             </div>
             <button type="button" class="btn btn-primary" onclick='recordWinnersAndAdvance(${idsJson})'>
-              Salvar Ganhador e Avancar Premio
+              Salvar Ganhador e Avançar Prêmio
             </button>
           </div>
         `;
@@ -3468,13 +3468,13 @@
       const notice = state.lastAdvanceNotice;
       if (notice) {
         const nextLine = notice.hasNext && notice.nextPrizeName
-          ? `Avancou para <strong>${escapeHtml(notice.nextPrizeName)}</strong> (Cor: <strong>${escapeHtml(notice.nextColorName)}</strong>). Avise os participantes para mudarem de premio!`
-          : `Todos os premios da rodada foram concluidos.`;
+          ? `Avançou para <strong>${escapeHtml(notice.nextPrizeName)}</strong> (Cor: <strong>${escapeHtml(notice.nextColorName)}</strong>). Avise os participantes para mudarem de prêmio!`
+          : `Todos os prêmios da rodada foram concluídos.`;
         advanceArea.innerHTML = `
           <div class="advance-notice-banner">
             <div style="flex:1;min-width:220px;">
               <div style="font-size:0.95rem;font-weight:800;">
-                Premio encerrado: ${escapeHtml(notice.wonPrizeName)} &bull; Ganhador(es): ${escapeHtml(notice.winnersText)}
+                Prêmio encerrado: ${escapeHtml(notice.wonPrizeName)} &bull; Ganhador(es): ${escapeHtml(notice.winnersText)}
               </div>
               <div style="font-size:0.86rem;margin-top:2px;">${nextLine}</div>
             </div>
@@ -3523,7 +3523,7 @@
           return `
             <div class="prize-item-card" style="background:${pal.light};border-color:${pal.border};border-left-color:${pal.main};">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                <span style="font-weight:800;font-size:0.86rem;color:${pal.text};">${idx + 1}o Premio</span>
+                <span style="font-weight:800;font-size:0.86rem;color:${pal.text};">${idx + 1}º Prêmio</span>
                 <span class="badge" style="background:${pal.main};color:#fff;">
                   <span class="prize-color-dot" style="background:#fff;"></span>${escapeHtml(pal.name)}
                 </span>
@@ -3532,7 +3532,7 @@
                 type="text"
                 value="${escapeHtml(p.name)}"
                 onchange="updatePrizeName(${idx}, this.value)"
-                placeholder="Nome do premio"
+                placeholder="Nome do prêmio"
               />
             </div>
           `;
@@ -3565,7 +3565,7 @@
 
     function renderPlayersTab() {
       applyPrizeTheme(state.activePrizeIndex);
-      document.getElementById("playerFormPrizeBadge").textContent = `${state.prizes.length} premios / repeticoes`;
+      document.getElementById("playerFormPrizeBadge").textContent = `${state.prizes.length} prêmios / repetições`;
       document.getElementById("batchRepeatCount").textContent = state.prizes.length;
       document.getElementById("playersTabCount").textContent = state.players.length;
 
@@ -3619,10 +3619,10 @@
       const calledSet = new Set(state.calledBalls);
 
       document.getElementById("printInfoText").textContent =
-        `Cada jogador tem sua folha com a cartela repetida ${state.prizes.length}x (uma por premio) e cor propria de cada premio.`;
+        `Cada jogador tem sua folha com a cartela repetida ${state.prizes.length}x (uma por prêmio) e cor própria de cada prêmio.`;
 
       if (!state.players.length) {
-        container.innerHTML = `<div class="card"><div class="empty-state">Nenhum jogador cadastrado para gerar folhas de impressao.</div></div>`;
+        container.innerHTML = `<div class="card"><div class="empty-state">Nenhum jogador cadastrado para gerar folhas de impressão.</div></div>`;
         return;
       }
 
@@ -3657,7 +3657,7 @@
                     <span>${escapeHtml(player.card.code)}</span>
                   </div>
                   <div class="print-prize-tag" style="background:${pal.light};color:${pal.text};border-color:${pal.border};">
-                    ${pIdx + 1}o Premio: ${escapeHtml(prize.name)} &bull; ${escapeHtml(pal.name)}
+                    ${pIdx + 1}º Prêmio: ${escapeHtml(prize.name)} &bull; ${escapeHtml(pal.name)}
                   </div>
                   <table class="print-table">
                     <thead><tr>${headers}</tr></thead>
@@ -3676,7 +3676,7 @@
                     Folha de ${escapeHtml(player.name)} &bull; Cartela ${escapeHtml(player.card.code)}
                   </div>
                   <div style="font-size:0.82rem;color:var(--muted);">
-                    ${state.prizes.length} repeticoes (1 por premio)
+                    ${state.prizes.length} repetições (1 por prêmio)
                   </div>
                 </div>
                 <div class="no-print" style="display:flex;flex-wrap:wrap;gap:6px;">
@@ -3726,7 +3726,7 @@
           renderAll();
           alert("Dados importados com sucesso!");
         } catch (err) {
-          alert("Arquivo de backup invalido.");
+          alert("Arquivo de backup inválido.");
         }
       };
       reader.readAsText(file);
@@ -3734,7 +3734,7 @@
     }
 
     function resetAllData() {
-      if (!confirm("Deseja realmente zerar todos os dados (jogadores, premios, bolas e ganhadores)?")) return;
+      if (!confirm("Deseja realmente zerar todos os dados (jogadores, prêmios, bolas e ganhadores)?")) return;
       state = createDefaultState();
       saveState();
       renderAll();
