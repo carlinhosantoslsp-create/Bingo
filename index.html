@@ -2795,7 +2795,7 @@ function cleanCardBaseUrl(raw) {
       }
 
       if (cardUrl) {
-        const msg = `Cartela interativa ${player.card.code} de ${player.name} (${prize.name} - ${pal.name}):\n${cardUrl}`;
+        const msg = `Cartela interativa ${player.card.code} de ${player.name} (${prize.name} - ${pal.name}) - ${cardUrl}`;
         openWhatsAppWithText(player.phone, msg);
         return;
       }
