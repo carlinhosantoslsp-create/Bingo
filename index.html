@@ -3122,11 +3122,13 @@
       if (!names.length) return;
 
       const winnersText = names.join(", ");
+      const ballsUsedCount = state.calledBalls.length;
+
       state.winners.push({
         prizeName: prize.name,
         prizeColor: pal.name,
         winnersText,
-        ballsCount: state.calledBalls.length,
+        ballsCount: ballsUsedCount,
         timestamp: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
       });
 
@@ -3146,6 +3148,9 @@
         nextColorName: hasNext ? nextPal.name : "",
         timestamp: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
       };
+
+      // Reinicia a chamada de bolas para o próximo prêmio
+      state.calledBalls = [];
 
       if (hasNext) {
         state.activePrizeIndex = nextIndex;
@@ -3468,8 +3473,8 @@
       const notice = state.lastAdvanceNotice;
       if (notice) {
         const nextLine = notice.hasNext && notice.nextPrizeName
-          ? `Avançou para <strong>${escapeHtml(notice.nextPrizeName)}</strong> (Cor: <strong>${escapeHtml(notice.nextColorName)}</strong>). Avise os participantes para mudarem de prêmio!`
-          : `Todos os prêmios da rodada foram concluídos.`;
+          ? `Chamada reiniciada e avançou para <strong>${escapeHtml(notice.nextPrizeName)}</strong> (Cor: <strong>${escapeHtml(notice.nextColorName)}</strong>). Avise os participantes para mudarem de prêmio!`
+          : `Chamada reiniciada. Todos os prêmios da rodada foram concluídos.`;
         advanceArea.innerHTML = `
           <div class="advance-notice-banner">
             <div style="flex:1;min-width:220px;">
