@@ -2761,10 +2761,17 @@ function cleanCardBaseUrl(raw) {
       }
       try {
         if (window.location && /^https?:/i.test(window.location.protocol)) {
-          return window.location.href.split("#")[0];
+          const hrefClean = window.location.href.split("#")[0];
+          if (/\/Bingo\/?$/i.test(hrefClean)) {
+            return hrefClean.replace(/\/Bingo\/?$/i, "/Bingo/cartela.html");
+          }
+          if (/\/Bingo\/index\.html$/i.test(hrefClean)) {
+            return hrefClean.replace(/\/Bingo\/index\.html$/i, "/Bingo/cartela.html");
+          }
+          return hrefClean;
         }
       } catch (e) {}
-      return "";
+      return "https://carlinhosantoslsp-create.github.io/Bingo/cartela.html";
     }
 
     function buildInteractiveCardUrl(player, prizeIndex = state.activePrizeIndex) {
