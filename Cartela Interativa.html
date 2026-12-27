@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Cartela Interativa - Bingo de Quermesse</title>
+  <style>
+    :root {
+      --theme-main: #1b5e20;
+      --theme-dark: #0f3d13;
+      --theme-light: #e8f5e9;
+      --theme-border: #81c784;
+      --theme-text: #1b5e20;
+      --marker-bg: #16a34a;
+      --marker-light: #dcfce7;
+      --marker-border: #15803d;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      min-height: 100vh;
+      padding: 14px 14px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .error-box {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      margin-top: 40px;
+      padding: 20px;
+      border-radius: 16px;
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    .error-box.show { display: block; }
+    .error-box h2 { font-size: 1.15rem; margin-bottom: 8px; color: #0f172a; }
+    .error-box p { font-size: 0.92rem; color: #475569; line-height: 1.45; }
+
+    .card-shell {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border: 3px solid var(--theme-main);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      transition: border-color 0.2s ease;
+    }
+    .card-shell.show { display: block; }
+    .card-header {
+      background: linear-gradient(135deg, var(--theme-dark), var(--theme-main));
+      color: #fff;
+      padding: 16px;
+    }
+    .card-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title { font-size: 1.15rem; font-weight: 800; }
+    .card-code {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .player-sub {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      opacity: 0.96;
+    }
+    .prize-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .prize-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--theme-light);
+      color: var(--theme-text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .next-prize-btn {
+      border: 2px solid rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 7px 13px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .next-prize-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--theme-light);
+      border-bottom: 1px solid var(--theme-border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--theme-text);
+    }
+    .bingo-banner {
+      display: none;
+      margin: 12px 16px 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      color: #14532d;
+      text-align: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .bingo-banner.show { display: block; }
+    .controls-row {
+      padding: 12px 16px 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .color-picker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .color-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .color-dot.active {
+      border-color: #0f172a;
+      transform: scale(1.14);
+    }
+    .clear-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      padding: 7px 12px;
+      min-height: 36px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .board-wrap { padding: 10px 16px 16px; }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .col-head {
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 8px 0;
+      border-radius: 10px;
+      background: var(--theme-light);
+      color: var(--theme-text);
+      border: 1px solid var(--theme-border);
+    }
+    .cell-btn {
+      aspect-ratio: 1 / 1;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 2px solid var(--theme-border);
+      background: #fff;
+      color: #0f172a;
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: manipulation;
+    }
+    .cell-btn:active { transform: scale(0.95); }
+    .cell-btn.free-cell {
+      background: var(--theme-light);
+      color: var(--theme-text);
+      font-size: 0.78rem;
+      cursor: default;
+    }
+    .cell-btn.painted {
+      background: var(--marker-bg);
+      border-color: var(--marker-border);
+      color: #fff;
+    }
+    .prizes-box {
+      padding: 0 16px 16px;
+      font-size: 0.84rem;
+      color: #475569;
+    }
+    .prizes-box strong { color: #1e293b; }
+    .prizes-box ul { margin-top: 6px; padding-left: 18px; }
+    .prizes-box li {
+      margin-bottom: 5px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .prizes-box li.active-prize-item {
+      font-weight: 800;
+      color: var(--theme-text);
+      background: var(--theme-light);
+    }
+  </style>
+</head>
+<body>
+  <div id="errorBox" class="error-box">
+    <h2>Cartela nÃ£o encontrada</h2>
+    <p>Abra o link completo da sua cartela enviado pelo WhatsApp para jogar.</p>
+  </div>
+
+  <div id="cardShell" class="card-shell">
+    <div class="card-header">
+      <div class="card-header-top">
+        <div class="card-title">BINGO DE QUERMESSE</div>
+        <div class="card-code" id="cardCode">Cartela</div>
+      </div>
+      <div class="player-sub">Jogador(a): <strong id="playerName">-</strong></div>
+      <div class="prize-row">
+        <div class="prize-highlight" id="prizeBadge">PrÃªmio</div>
+        <button type="button" class="next-prize-btn" id="nextPrizeBtn" onclick="goToNextPrize()">PrÃ³ximo PrÃªmio &rarr;</button>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span id="markedCounter">Marcados: 0 / 24</span>
+      <span id="remainingCounter">Faltam: 24</span>
+    </div>
+
+    <div id="bingoBanner" class="bingo-banner">
+      BINGO! Cartela completa! Avise o locutor!
+    </div>
+
+    <div class="controls-row">
+      <div class="color-picker" id="colorPicker"></div>
+      <button type="button" class="clear-btn" onclick="clearMarks()">Limpar Pintura</button>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board-grid" id="boardGrid"></div>
+    </div>
+
+    <div class="prizes-box">
+      <strong>PrÃªmios desta rodada (toque para trocar):</strong>
+      <ul id="prizesList"></ul>
+    </div>
+  </div>
+
+  <script>
+    const COLS = ["B", "I", "N", "G", "O"];
+    let data = null;
+    let saved = { prizeIndex: 0, marksByPrize: {}, colorByPrize: {} };
+    let CARD_STORAGE_KEY = "";
+
+    function decodeHash() {
+      try {
+        const h = window.location.hash || "";
+        const match = h.match(/#card=([A-Za-z0-9\-_]+)/);
+        if (!match) return null;
+        let b64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const binStr = atob(b64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        const jsonStr = new TextDecoder().decode(bytes);
+        const parsed = JSON.parse(jsonStr);
+        if (!parsed || !Array.isArray(parsed.grid) || !Array.isArray(parsed.prizes)) return null;
+        return parsed;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function getMarkers() {
+      return data.prizes.map((p) => p.marker || { name: p.colorName || "Verde", bg: p.main || "#16a34a", light: p.light || "#dcfce7", border: p.border || "#15803d" });
+    }
+
+    function getPrizeMarks(pIdx) {
+      if (!saved.marksByPrize[pIdx]) saved.marksByPrize[pIdx] = [];
+      return saved.marksByPrize[pIdx];
+    }
+
+    function persist() {
+      try {
+        if (window.localStorage && CARD_STORAGE_KEY) {
+          window.localStorage.setItem(CARD_STORAGE_KEY, JSON.stringify(saved));
+        }
+      } catch (e) {}
+    }
+
+    function getActiveColorIndex() {
+      const custom = saved.colorByPrize[saved.prizeIndex];
+      const markers = getMarkers();
+      if (typeof custom === "number") return custom % markers.length;
+      return saved.prizeIndex % markers.length;
+    }
+
+    function applyPrizeTheme() {
+      const prizeObj = data.prizes[saved.prizeIndex] || data.prizes[0];
+      const root = document.documentElement;
+      root.style.setProperty("--theme-main", prizeObj.main || "#1b5e20");
+      root.style.setProperty("--theme-dark", prizeObj.dark || "#0f3d13");
+      root.style.setProperty("--theme-light", prizeObj.light || "#e8f5e9");
+      root.style.setProperty("--theme-border", prizeObj.border || "#81c784");
+      root.style.setProperty("--theme-text", prizeObj.text || "#1b5e20");
+
+      document.getElementById("prizeBadge").textContent =
+        (saved.prizeIndex + 1) + "o PrÃªmio: " + prizeObj.name + " â€¢ Cor: " + (prizeObj.colorName || "");
+
+      const nextBtn = document.getElementById("nextPrizeBtn");
+      if (saved.prizeIndex < data.prizes.length - 1) {
+        const nextObj = data.prizes[saved.prizeIndex + 1];
+        nextBtn.disabled = false;
+        nextBtn.textContent = "PrÃ³ximo PrÃªmio (" + (nextObj.colorName || "") + ") â†’";
+      } else {
+        nextBtn.disabled = true;
+        nextBtn.textContent = "Ãšltimo PrÃªmio";
+      }
+    }
+
+    function applyMarkerColor() {
+      const markers = getMarkers();
+      const colorIdx = getActiveColorIndex();
+      const c = markers[colorIdx] || markers[0];
+      document.documentElement.style.setProperty("--marker-bg", c.bg);
+      document.documentElement.style.setProperty("--marker-light", c.light);
+      document.documentElement.style.setProperty("--marker-border", c.border);
+      document.querySelectorAll(".color-dot").forEach((el, idx) => {
+        el.classList.toggle("active", idx === colorIdx);
+      });
+    }
+
+    function renderColorPicker() {
+      const picker = document.getElementById("colorPicker");
+      picker.innerHTML = "";
+      const markers = getMarkers();
+      const activeColorIdx = getActiveColorIndex();
+      markers.forEach((c, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "color-dot" + (idx === activeColorIdx ? " active" : "");
+        btn.style.background = c.bg;
+        btn.title = "Cor " + (c.name || "");
+        btn.onclick = function() {
+          saved.colorByPrize[saved.prizeIndex] = idx;
+          persist();
+          applyMarkerColor();
+          renderBoard();
+        };
+        picker.appendChild(btn);
+      });
+    }
+
+    function updateCounters() {
+      const marks = getPrizeMarks(saved.prizeIndex);
+      const markedCount = marks.length;
+      const remaining = Math.max(0, 24 - markedCount);
+      document.getElementById("markedCounter").textContent = "Marcados: " + markedCount + " / 24";
+      document.getElementById("remainingCounter").textContent = "Faltam: " + remaining;
+      document.getElementById("bingoBanner").classList.toggle("show", markedCount >= 24);
+    }
+
+    function toggleCell(key) {
+      const marks = getPrizeMarks(saved.prizeIndex);
+      const idx = marks.indexOf(key);
+      if (idx >= 0) marks.splice(idx, 1);
+      else marks.push(key);
+      persist();
+      renderBoard();
+      updateCounters();
+    }
+
+    function clearMarks() {
+      const marks = getPrizeMarks(saved.prizeIndex);
+      if (!marks.length) return;
+      saved.marksByPrize[saved.prizeIndex] = [];
+      persist();
+      renderBoard();
+      updateCounters();
+    }
+
+    function selectPrizeOnCard(newIdx) {
+      const target = Math.min(data.prizes.length - 1, Math.max(0, Number(newIdx) || 0));
+      saved.prizeIndex = target;
+      persist();
+      applyPrizeTheme();
+      applyMarkerColor();
+      renderColorPicker();
+      renderBoard();
+      updateCounters();
+      renderPrizes();
+    }
+
+    function goToNextPrize() {
+      if (saved.prizeIndex < data.prizes.length - 1) {
+        selectPrizeOnCard(saved.prizeIndex + 1);
+      }
+    }
+
+    function renderBoard() {
+      const gridEl = document.getElementById("boardGrid");
+      gridEl.innerHTML = "";
+      const marks = getPrizeMarks(saved.prizeIndex);
+      const markers = getMarkers();
+      const activeColor = markers[getActiveColorIndex()] || markers[0];
+      const activePrize = data.prizes[saved.prizeIndex] || data.prizes[0];
+
+      COLS.forEach((letter) => {
+        const head = document.createElement("div");
+        head.className = "col-head";
+        head.textContent = letter;
+        gridEl.appendChild(head);
+      });
+
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 5; c++) {
+          const val = data.grid[c][r];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          if (val === "FREE") {
+            btn.className = "cell-btn free-cell";
+            btn.textContent = "LIVRE";
+            btn.disabled = true;
+          } else {
+            const key = c + "-" + r;
+            const isPainted = marks.includes(key);
+            btn.className = "cell-btn" + (isPainted ? " painted" : "");
+            btn.textContent = String(val).padStart(2, "0");
+            if (isPainted && activeColor) {
+              btn.style.background = activeColor.bg;
+              btn.style.borderColor = activeColor.border;
+              btn.style.color = "#ffffff";
+            } else if (activePrize) {
+              btn.style.background = "#ffffff";
+              btn.style.borderColor = activePrize.border || "#cbd5e1";
+              btn.style.color = "#0f172a";
+            }
+            btn.onclick = function() { toggleCell(key); };
+          }
+          gridEl.appendChild(btn);
+        }
+      }
+    }
+
+    function renderPrizes() {
+      const list = document.getElementById("prizesList");
+      list.innerHTML = data.prizes.map((p, i) => {
+        const activeClass = i === saved.prizeIndex ? ' class="active-prize-item"' : "";
+        const currentTag = i === saved.prizeIndex ? " <strong>(atual)</strong>" : "";
+        return "<li" + activeClass + ' onclick="selectPrizeOnCard(' + i + ')"><strong>' + (i + 1) + "o:</strong> " + p.name + " <em>(" + (p.colorName || "") + ")</em>" + currentTag + "</li>";
+      }).join("");
+    }
+
+    (function init() {
+      data = decodeHash();
+      if (!data) {
+        document.getElementById("errorBox").classList.add("show");
+        return;
+      }
+
+      CARD_STORAGE_KEY = "bingo_v14_card_" + encodeURIComponent(data.cardCode || "001");
+      saved.prizeIndex = Math.min(data.prizes.length - 1, Math.max(0, Number(data.prizeIndex) || 0));
+
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(CARD_STORAGE_KEY) : null;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (typeof parsed.prizeIndex === "number") {
+            saved.prizeIndex = Math.min(data.prizes.length - 1, Math.max(0, parsed.prizeIndex));
+          }
+          if (parsed.marksByPrize && typeof parsed.marksByPrize === "object") {
+            saved.marksByPrize = parsed.marksByPrize;
+          }
+          if (parsed.colorByPrize && typeof parsed.colorByPrize === "object") {
+            saved.colorByPrize = parsed.colorByPrize;
+          }
+        }
+      } catch (e) {}
+
+      document.title = "Cartela " + (data.cardCode || "") + " - " + (data.playerName || "Jogador");
+      document.getElementById("cardCode").textContent = "Cartela " + (data.cardCode || "");
+      document.getElementById("playerName").textContent = data.playerName || "Jogador";
+
+      document.getElementById("cardShell").classList.add("show");
+      applyPrizeTheme();
+      renderColorPicker();
+      applyMarkerColor();
+      renderBoard();
+      updateCounters();
+      renderPrizes();
+    })();
+  </script>
+</body>
+</html>
